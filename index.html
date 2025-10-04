@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aladham - Luxury Perfumes</title>
+	 <link rel="icon" type="aladham/jpg" href="aladham.jpg">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: white;
+            color: #000;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: white;
+            border-bottom: 1px solid #e5e5e5;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #000;
+            transition: color 0.3s ease;
+        }
+
+        .logo:hover {
+            color: #666;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #000;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #666;
+        }
+
+        .nav-link.active {
+            font-weight: 700;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #000;
+            font-size: 1.25rem;
+            transition: color 0.3s ease;
+        }
+
+        .icon-btn:hover {
+            color: #666;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #000;
+            color: white;
+            font-size: 0.75rem;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            cursor: pointer;
+        }
+
+        .mobile-menu-btn span {
+            width: 24px;
+            height: 2px;
+            background-color: #000;
+        }
+
+        /* Hero Section */
+        .hero {
+            position: relative;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f3f3f3;
+			
+        }
+		
+				.hero-image-container {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image: url('aladham.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+
+
+        .hero-image-container {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+ 
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background-color: #000;
+            opacity: 0.6;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            color: white;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 32px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            background-color: white;
+            color: #000;
+            padding: 12px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.125rem;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+
+ .hero-content a {
+  display: inline-block;
+  margin-top: 250px; 
+}
+        .btn:hover {
+            background-color: #000;
+            color: white;
+            border-color: #000;
+        }
+
+        /* Featured Section */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .perfumes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+       
+        .perfume-image {
+            height: 320px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .perfume-content {
+            padding: 24px;
+        }
+
+
+        .perfume-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .perfume-image {
+            height: 320px;
+            background-color: #f5f5f5;
+			background-size:cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .perfume-content {
+            padding: 24px;
+        }
+
+        .perfume-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .perfume-price {
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .perfume-details {
+            color: #444;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .explore-btn {
+            width: 100%;
+            background-color: #000;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 2px solid #000;
+            text-align: center;
+            display: block;
+        }
+
+        .explore-btn:hover {
+            background-color: white;
+            color: #000;
+        }
+
+        /* Brand Story */
+        .brand-story {
+            background-color: #f8f8f8;
+        }
+
+        .brand-content {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+        }
+
+        .brand-image {
+            flex: 1;
+            height: 384px;
+            background-color: #d1d1d1;
+			background-size:cover;
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .brand-text {
+            flex: 1;
+            text-align: center;
+        }
+
+        .brand-text.left {
+            text-align: left;
+        }
+
+        /* Reviews */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .review-card {
+            background-color: white;
+            padding: 24px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .stars {
+            color: #fbbf24;
+            margin-bottom: 16px;
+        }
+
+        .review-quote {
+            font-style: italic;
+            color: #444;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .review-name {
+            font-weight: 700;
+        }
+
+        /* Newsletter */
+        .newsletter {
+            background-color: #000;
+            color: white;
+        }
+
+        .newsletter-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .newsletter-form {
+            display: flex;
+            gap: 16px;
+            margin: 24px 0 16px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .newsletter-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 12px 16px;
+            border-radius: 4px;
+            border: none;
+            font-size: 1rem;
+        }
+
+        .newsletter-btn {
+            background-color: white;
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .newsletter-btn:hover {
+            background-color: #e5e5e5;
+        }
+
+        .success-message {
+            color: #10b981;
+            margin-bottom: 16px;
+        }
+
+        .privacy-text {
+            color: #a0a0a0;
+            font-size: 0.875rem;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding-top: 64px;
+            padding-bottom: 32px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 32px;
+            margin-bottom: 48px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-link {
+            color: #a0a0a0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-link:hover {
+            color: white;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 16px;
+            margin-top: 24px;
+        }
+
+        .social-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .whatsapp { background-color: #25D366; }
+        .facebook { background-color: #1877F2; }
+        .instagram { background-color: #E1306C; }
+
+        .whatsapp:hover { background-color: #12B755; }
+        .facebook:hover { background-color: #166FE5; }
+        .instagram:hover { background-color: #C1276C; }
+
+        .social-icon i {
+            color: white;
+            font-size: 1.25rem;
+        }
+
+        .contact-info {
+            color: #a0a0a0;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .contact-item i {
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #333;
+            padding-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .copyright {
+            color: #a0a0a0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links, .header-icons {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.25rem;
+            }
+
+            .brand-content {
+                flex-direction: column;
+            }
+
+            .brand-text {
+                text-align: center !important;
+            }
+
+            .newsletter-form {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .newsletter-input {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="#hero" class="logo">Aladham</a>
+            <nav class="nav-links">
+                <a href="#hero" class="nav-link active">Home</a>
+                <a href="#featured" class="nav-link">Shop</a>
+                <a href="#brand" class="nav-link">About</a>
+                <a href="#footer" class="nav-link">Contact</a>
+            </nav>
+            <div class="header-icons">
+                <button class="icon-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                </button>
+                <a href="#cart" class="icon-btn" style="position: relative;">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </a>
+            </div>
+            <div class="mobile-menu-btn" id="mobileMenuBtn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="hero-image-container">
+            <div class="hero-brand-image">
+            </div>
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+         
+            <a href="products.html" class="btn">Shop Now</a>
+        </div>
+    </section>
+
+    <!-- Featured Perfumes -->
+    <section id="featured" class="section">
+        <div class="container">
+            <h2 class="section-title">Our Signature Collection</h2>
+            <div class="perfumes-grid">
+                <!-- Perfume 1 -->
+                <div class="perfume-card">
+                    
+				<div class="perfume-image" style="background-image: url('etr9999.jpg');"></div>
+                 
+                    <div class="perfume-content">
+                        <h3 class="perfume-name">Le Male Elixir</h3>
+                        <p class="perfume-price"> 350 EG </p>
+                        <p class="perfume-details">A captivating blend of oud and amber, perfect for evening wear. 50ml.</p>
+                        <a href="p45.html" class="explore-btn">Explore</a>
+                    </div>
+                </div>
+                <!-- Perfume 2 -->
+                <div class="perfume-card">
+                    <div class="perfume-image" style="background-image: url('etr2.jpg');"></div>
+                    <div class="perfume-content">
+                        <h3 class="perfume-name">Blue de chanel</h3>
+                        <p class="perfume-price"> 350 EG </p>
+                        <p class="perfume-details">A luxurious blend of saffron and rose, crafted for timeless elegance. 50ml.</p>
+                        <a href="p36.html" class="explore-btn">Explore</a>
+                    </div>
+                </div>
+                <!-- Perfume 3 -->
+                <div class="perfume-card">
+                       <div class="perfume-image" style="background-image: url('etr3333.jpg');"></div>
+                    <div class="perfume-content">
+                        <h3 class="perfume-name">Althair</h3>
+                        <p class="perfume-price"> 320 EG </p>
+                        <p class="perfume-details">Warm amber notes with hints of vanilla and sandalwood. 50ml.</p>
+                        <a href="p46.html" class="explore-btn">Explore</a>
+                    </div>
+                </div>
+                <!-- Perfume 4 -->
+                <div class="perfume-card">
+                       <div class="perfume-image" style="background-image: url('etr444.jpg');"></div>
+                    <div class="perfume-content">
+                        <h3 class="perfume-name">Apple Brandy</h3>
+                        <p class="perfume-price">AED 320 EG </p>
+                        <p class="perfume-details">Premium Damascus rose with subtle musk undertones. 50ml.</p>
+                        <a href="p47.html" class="explore-btn">Explore</a>
+                    </div>
+                </div>
+                <!-- Perfume 5 -->
+                <div class="perfume-card">
+                     <div class="perfume-image" style="background-image: url('etr5.jpg');"></div>
+                    <div class="perfume-content">
+                        <h3 class="perfume-name">SAUVAGE</h3>
+                        <p class="perfume-price">AED 250</p>
+                        <p class="perfume-details">Fresh citrus notes with bergamot and lemon zest. 50ml.</p>
+                        <a href="p30.html" class="explore-btn">Explore</a>
+                    </div>
+                </div>
+                <!-- Perfume 6 -->
+                <div class="perfume-card">
+                     <div class="perfume-image" style="background-image: url('etr6.jpg');"></div>
+                    <div class="perfume-content">
+                        <h3 class="perfume-name">Khumrah</h3>
+                        <p class="perfume-price">AED 300</p>
+                        <p class="perfume-details">Rich cedarwood and patchouli with leather notes. 50ml.</p>
+                        <a href="p26.html" class="explore-btn">Explore</a>
+                    </div>
+                </div>
+                <!-- Perfume 7 -->
+                <div class="perfume-card">
+                  <div class="perfume-image" style="background-image: url('etr7.jpg');"></div>
+                    <div class="perfume-content">
+                        <h3 class="perfume-name">Ultra Male</h3>
+                        <p class="perfume-price">AED 250</p>
+                        <p class="perfume-details">Harmonious blend of jasmine, lily, and gardenia. 50ml.</p>
+                        <a href="p31.html" class="explore-btn">Explore</a>
+                    </div>
+                </div>
+                <!-- Perfume 8 -->
+                <div class="perfume-card">
+                     <div class="perfume-image" style="background-image: url('etr888.jpg');"></div>
+                    <div class="perfume-content">
+                        <h3 class="perfume-name">GO of Fire </h3>
+                        <p class="perfume-price">AED 350</p>
+                        <p class="perfume-details">Exotic spices with cardamom and cinnamon warmth. 50ml.</p>
+                        <a href="p48.html" class="explore-btn">Explore</a>
+                    </div>
+                </div>
+                <!-- Perfume 9 -->
+                <div class="perfume-card">
+                  <div class="perfume-image" style="background-image: url('etr789.jpg');"></div>
+                    <div class="perfume-content">
+                        <h3 class="perfume-name">Imagination</h3>
+                        <p class="perfume-price">AED 350</p>
+                        <p class="perfume-details">Crisp marine notes with sea salt and white musk. 50ml.</p>
+                        <a href="p49.html" class="explore-btn">Explore</a>
+                    </div>
+                </div>
+            </div>
+            <div style="text-align: center;">
+                <a href="#shop" class="btn">Explore More</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brand Story -->
+    <section id="brand" class="section brand-story">
+        <div class="container">
+            <div class="brand-content">
+                <div class="brand-image"style="background-image: url('aladham.jpg');"></div>>
+                   
+             
+                <div class="brand-text left">
+                    <h2 class="section-title">Who is Aladham</h2>
+                    <p style="font-size: 1.125rem; color: #444; line-height: 1.8;">
+                        Aladham blends tradition with modernity, crafting fragrances that tell a story of luxury and sophistication.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Customer Reviews -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Voices of Our Community</h2>
+            <div class="reviews-grid">
+                <!-- Review 1 -->
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-quote">The scent lasts all day!</p>
+                    <p class="review-name">amer Ahmed</p>
+                </div>
+                <!-- Review 2 -->
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-quote">Absolutely divine fragrance, worth every dirham.</p>
+                    <p class="review-name">Ahmed Kareem</p>
+                </div>
+                <!-- Review 3 -->
+                <div class="review-card">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="review-quote">My new signature scent - elegant and sophisticated.</p>
+                    <p class="review-name">Ali Sayed</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="section newsletter">
+        <div class="container">
+            <div class="newsletter-content">
+                <h2 class="section-title">Join Our Fragrance Journey</h2>
+                <form id="newsletterForm" class="newsletter-form">
+                    <input type="email" class="newsletter-input" id="emailInput" placeholder="Enter your email" required>
+                    <button type="submit" class="newsletter-btn">Subscribe</button>
+                </form>
+                <div id="successMessage" class="success-message" style="display: none;">Thank you for subscribing!</div>
+                <p class="privacy-text">Your privacy is our priority</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer" class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <!-- Brand Column -->
+                <div class="footer-column">
+                    <h3>Aladham</h3>
+                    <p style="color: #a0a0a0; margin: 16px 0 24px; max-width: 250px;">
+                        Crafting luxury fragrances that tell stories of elegance and sophistication.
+                    </p>
+                    <div class="social-icons">
+                        <a href="https://chat.whatsapp.com/Lev0Alout1ALZxkmtNvtt9" target="_blank" class="social-icon whatsapp">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="https://facebook.com/share/1BpdMXwm6k" target="_blank" class="social-icon facebook">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com/al_adham_00?igsh=MW5zc2w2cGN2bHM4Yg==" target="_blank" class="social-icon instagram">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+                <!-- Quick Links -->
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#about" class="footer-link">About Us</a></li>
+                        <li><a href="#brand" class="footer-link">Our Story</a></li>
+                        <li><a href="#sustainability" class="footer-link">Sustainability</a></li>
+                        <li><a href="#careers" class="footer-link">Careers</a></li>
+                    </ul>
+                </div>
+                <!-- Customer Service -->
+                <div class="footer-column">
+                    <h3>Customer Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#shipping" class="footer-link">Shipping & Returns</a></li>
+                        <li><a href="#faq" class="footer-link">FAQ</a></li>
+                        <li><a href="#footer" class="footer-link">Contact Us</a></li>
+                    </ul>
+                </div>
+                <!-- Legal -->
+                <div class="footer-column">
+                    <h3>Legal</h3>
+                    <ul class="footer-links">
+                        <li><a href="#terms" class="footer-link">Terms of Service</a></li>
+                        <li><a href="#privacy" class="footer-link">Privacy Policy</a></li>
+                        <li><a href="#cookies" class="footer-link">Cookie Policy</a></li>
+                    </ul>
+                </div>
+                <!-- Contact Info -->
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <div class="contact-info">
+                        <div class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <span>aladhamfragrances@gmail.com</span>
+                        </div>
+                        <div class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <span>01093980661</span>
+                        </div>
+                       
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="copyright">© 2025 Aladham. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.querySelector('.nav-links');
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Newsletter Form
+        const newsletterForm = document.getElementById('newsletterForm');
+        const emailInput = document.getElementById('emailInput');
+        const successMessage = document.getElementById('successMessage');
+
+        newsletterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (emailInput.value && emailInput.value.includes('@')) {
+                successMessage.style.display = 'block';
+                emailInput.value = '';
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 3000);
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Close mobile menu when clicking a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                if (window.innerWidth <= 768) {
+                    navLinks.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

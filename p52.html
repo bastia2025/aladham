@@ -1,0 +1,815 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> Aladham Perfumes</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #ffffff;
+            color: #333333;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: white;
+            border-bottom: 1px solid #e5e5e5;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #000;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            transition: color 0.3s ease;
+        }
+
+        .back-link:hover {
+            color: #666;
+        }
+
+        .back-link i {
+            margin-right: 8px;
+        }
+
+        .header-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: #000;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            color: #666;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: #000;
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 0 80px;
+        }
+
+        .product-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+        }
+
+        /* Image Gallery */
+        .image-gallery {
+            space-y: 24px;
+        }
+
+        .main-image {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 500px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .thumbnail-gallery {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+        }
+
+        .thumbnail {
+            flex-shrink: 0;
+            width: 80px;
+            height: 80px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid #e5e5e5;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .thumbnail:hover {
+            border-color: #000;
+        }
+
+        .thumbnail.active {
+            border-color: #000;
+            box-shadow: 0 0 0 2px #000;
+        }
+
+        .thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Product Info */
+        .product-info {
+            space-y: 24px;
+        }
+
+        .product-category {
+            display: inline-block;
+            background-color: #f5f5f5;
+            color: #666;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .product-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tag {
+            background-color: #f8f8f8;
+            color: #888;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .product-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #000;
+        }
+
+        .rating-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+        }
+
+        .rating-value {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #333;
+        }
+
+        .reviews-count {
+            color: #666;
+        }
+
+        .product-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: #000;
+        }
+
+        .stock-status {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 32px;
+        }
+
+        .in-stock {
+            background-color: #dcfce7;
+            color: #166534;
+        }
+
+        .out-of-stock {
+            background-color: #fee2e2;
+            color: #b91c1c;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .description-section, .details-section {
+            background-color: #f8f8f8;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #000;
+        }
+
+        .description-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+        }
+
+        .details-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .detail-bullet {
+            color: #000;
+            font-weight: 600;
+            margin-right: 12px;
+            margin-top: 4px;
+        }
+
+        .detail-text {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Quantity Selector */
+        .quantity-section {
+            background-color: #f8f8f8;
+            padding: 20px;
+            border-radius: 16px;
+            margin-bottom: 24px;
+        }
+
+        .quantity-label {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #000;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .quantity-btn {
+            background: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .quantity-display {
+            padding: 12px 24px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            min-width: 48px;
+            text-align: center;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .btn {
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            text-decoration: none;
+            display: block;
+            width: 100%;
+        }
+
+        .add-to-cart-btn {
+            background-color: #000;
+            color: white;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: #333;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .buy-now-btn {
+            background-color: white;
+            color: #000;
+            border: 2px solid #000;
+        }
+
+        .buy-now-btn:hover {
+            background-color: #000;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .btn:disabled {
+            background-color: #e5e5e5;
+            color: #999;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Additional Info */
+        .additional-info {
+            margin-top: 64px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .info-card {
+            text-align: center;
+            padding: 24px;
+            background: linear-gradient(135deg, #f8f8f8 0%, #ffffff 100%);
+            border-radius: 16px;
+            border: 1px solid #e5e5e5;
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            margin-bottom: 16px;
+            color: #000;
+        }
+
+        .info-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+            color: #000;
+        }
+
+        .info-text {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Reviews Section */
+        .reviews-section {
+            margin-top: 64px;
+        }
+
+        .reviews-title {
+            text-align: center;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #000;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .review-card {
+            background-color: #f8f8f8;
+            padding: 24px;
+            border-radius: 16px;
+        }
+
+        .review-stars {
+            color: #fbbf24;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .review-text {
+            font-style: italic;
+            color: #444;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: #000;
+        }
+
+        .view-all-reviews {
+            display: block;
+            text-align: center;
+            color: #000;
+            font-weight: 600;
+            text-decoration: underline;
+            margin-top: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1a1a1a;
+            color: white;
+            padding: 48px 0 32px;
+            margin-top: 64px;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .footer-text {
+            color: #a0a0a0;
+            max-width: 600px;
+            margin: 0 auto 24px;
+            line-height: 1.7;
+        }
+
+        .footer-icons {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            margin-top: 16px;
+        }
+
+        .footer-icon {
+            color: #a0a0a0;
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-icon:hover {
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-image img {
+                height: 400px;
+            }
+
+            .product-title {
+                font-size: 2rem;
+            }
+
+            .product-price {
+                font-size: 1.8rem;
+            }
+
+            .details-list {
+                grid-template-columns: 1fr;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .main-image img {
+                height: 300px;
+            }
+
+            .product-title {
+                font-size: 1.6rem;
+            }
+
+            .product-price {
+                font-size: 1.5rem;
+            }
+
+            .thumbnail {
+                width: 60px;
+                height: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <a href="products.html" class="back-link">
+                <i class="fas fa-arrow-left"></i>
+                Back to Shop
+            </a>
+            <div class="header-icons">
+                <button class="icon-btn" id="favoriteBtn">
+                    <i class="far fa-heart"></i>
+                </button>
+                <button class="icon-btn" id="shareBtn">
+                    <i class="fas fa-share-alt"></i>
+                </button>
+                <button class="icon-btn" id="cartBtn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span class="cart-badge">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="product-grid">
+                <!-- Image Gallery -->
+                <div class="image-gallery">
+                    <div class="main-image">
+                        <img src="etr0.jpg">
+                    </div>
+                   
+                    
+                </div>
+
+                <!-- Product Information -->
+                <div class="product-info">
+                    <span class="product-category">Signature Collection</span>
+                    <div class="product-tags">
+                        <span class="tag">Oud</span>
+                        <span class="tag">Amber</span>
+                        <span class="tag">Evening</span>
+                        <span class="tag">Luxury</span>
+                    </div>
+                    
+                              <h1 class="product-title">Musk Pomegranate - مسك الرمان</h1>
+<div class="rating-section">
+  <div class="stars">
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star"></i>
+    <i class="fas fa-star-half-alt"></i>
+  </div>
+  <span class="rating-value">4.8</span>
+  <span class="reviews-count">(127 reviews)</span>
+</div>
+<div class="product-price">350 جنيه</div> 
+                    
+                    <div class="stock-status in-stock">
+                        <span class="status-dot"></span>
+                        In Stock
+                    </div>
+                    
+                    <div class="description-section">
+                        <h3 class="section-title">Description</h3>
+                        <p class="description-text">
+                            A captivating blend of premium oud and amber, perfect for evening wear and special occasions. 
+                            This luxurious fragrance combines the depth of aged oud wood with the warmth of golden amber, 
+                            creating an unforgettable scent that lingers for hours.
+                        </p>
+                    </div>
+                    
+                    <div class="details-section">
+                        <h3 class="section-title">Fragrance Details</h3>
+                        <div class="details-list">
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span class="detail-text">Top Notes: Bergamot, Saffron, Cardamom</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span class="detail-text">Heart Notes: Oud, Rose, Patchouli</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span class="detail-text">Base Notes: Amber, Vanilla, Sandalwood</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span class="detail-text">Concentration: Eau de Parfum (15-20%)</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span class="detail-text">Volume: 100ml</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span class="detail-text">Longevity: 8-12 hours</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-bullet">•</span>
+                                <span class="detail-text">Sillage: Strong projection</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="quantity-section">
+                        <div class="quantity-label">Quantity:</div>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" id="decreaseQty">-</button>
+                            <span class="quantity-display" id="quantityDisplay">1</span>
+                            <button class="quantity-btn" id="increaseQty">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="action-buttons">
+                        <button class="btn add-to-cart-btn" id="addToCartBtn">
+                            Add to Cart
+                        </button>
+                       <a href="https://wa.me/201093980661" target="_blank">
+  <button class="btn buy-now-btn" id="buyNowBtn">
+    Buy Now
+  </button>
+</a>
+
+                </div>
+            </div>
+
+          
+           
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">Aladham</div>
+            <p class="footer-text">
+                Crafting luxury fragrances that tell stories of elegance and sophistication.
+            </p>
+            <div class="footer-icons">
+                <a href="#" class="footer-icon">
+                    <i class="far fa-heart"></i>
+                </a>
+                <a href="#" class="footer-icon">
+                    <i class="fas fa-share-alt"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Image Gallery Functionality
+        const thumbnails = document.querySelectorAll('.thumbnail');
+        const mainImage = document.getElementById('mainImage');
+        
+        thumbnails.forEach(thumbnail => {
+            thumbnail.addEventListener('click', () => {
+                // Remove active class from all thumbnails
+                thumbnails.forEach(t => t.classList.remove('active'));
+                // Add active class to clicked thumbnail
+                thumbnail.classList.add('active');
+                // Update main image
+                mainImage.src = thumbnail.dataset.img;
+            });
+        });
+
+        // Quantity Controls
+        const quantityDisplay = document.getElementById('quantityDisplay');
+        const decreaseQty = document.getElementById('decreaseQty');
+        const increaseQty = document.getElementById('increaseQty');
+        let quantity = 1;
+
+        decreaseQty.addEventListener('click', () => {
+            if (quantity > 1) {
+                quantity--;
+                quantityDisplay.textContent = quantity;
+            }
+        });
+
+        increaseQty.addEventListener('click', () => {
+            quantity++;
+            quantityDisplay.textContent = quantity;
+        });
+
+        // Favorite Button
+        const favoriteBtn = document.getElementById('favoriteBtn');
+        let isFavorite = false;
+
+        favoriteBtn.addEventListener('click', () => {
+            isFavorite = !isFavorite;
+            if (isFavorite) {
+                favoriteBtn.innerHTML = '<i class="fas fa-heart"></i>';
+                favoriteBtn.style.color = '#ef4444';
+            } else {
+                favoriteBtn.innerHTML = '<i class="far fa-heart"></i>';
+                favoriteBtn.style.color = '';
+            }
+        });
+
+        // Share Button
+        const shareBtn = document.getElementById('shareBtn');
+        shareBtn.addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Oud Elegance - Aladham Perfumes',
+                    text: 'Check out this amazing perfume from Aladham: Oud Elegance',
+                    url: window.location.href
+                });
+            } else {
+                alert('Share functionality is not supported in your browser.');
+            }
+        });
+
+        // Add to Cart Button
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        const cartBadge = document.querySelector('.cart-badge');
+        let cartCount = 0;
+
+        addToCartBtn.addEventListener('click', () => {
+            cartCount += quantity;
+            cartBadge.textContent = cartCount;
+            alert(`Added ${quantity} Oud Elegance to cart!`);
+        });
+
+        // Buy Now Button
+        const buyNowBtn = document.getElementById('buyNowBtn');
+        buyNowBtn.addEventListener('click', () => {
+            alert('Proceeding to checkout...');
+        });
+    </script>
+</body>
+</html>
